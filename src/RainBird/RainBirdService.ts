@@ -61,6 +61,7 @@ export class RainBirdService extends events.EventEmitter {
   private _statusTimerSubscription?: Subscription
   private _statusRefreshSubject = new Subject<void>()
   private _syncTime = false
+  private _syncTimeInterval?: ReturnType<typeof setInterval>
   private _lastSupportWarning = 0
 
   private zoneQueue: PQueue = new PQueue({
@@ -141,7 +142,9 @@ export class RainBirdService extends events.EventEmitter {
       await this.setControllerDateTime()
       // A rejection in a timer callback is unhandled and ends the host process.
       // This is library code, so it must never take its caller down.
-      setInterval(() => {
+      // A caller can call init() again after an error below, so only keep one timer.
+      clearInterval(this._syncTimeInterval)
+      this._syncTimeInterval = setInterval(() => {
         this.setControllerDateTime()
           .catch(error => this.emitLog('warn', `Could not sync the controller clock: ${error?.message ?? error}`))
       }, 3600000) // every hour
