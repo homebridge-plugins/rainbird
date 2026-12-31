@@ -41,17 +41,15 @@ Before assigning issues to @copilot, apply one of these labels to determine vers
 ### Build and Development Commands
 
 - `npm run build` -- Clean and compile TypeScript (fast: ~4 seconds)
-- `npm run clean` -- Remove dist/ folder
 - `npm run lint` -- Run ESLint on src/**/*.ts (fast: ~3 seconds)
 - `npm run lint:fix` -- Auto-fix ESLint issues
 - `npm run docs` -- Generate TypeDoc documentation (fast: ~5 seconds)
-- `npm run lint-docs` -- Validate documentation without generating files (fast: ~4 seconds)
-- `npm test` -- Currently only runs lint (no unit tests exist)
-- `npm run watch` -- Build, link, and run with nodemon for development
+- `npm run docs:lint` -- Validate documentation without generating files (fast: ~4 seconds)
+- `npm test` -- Run the unit tests with vitest
 
 ### Pre-publication Validation
 
-- `npm run prepublishOnly` -- Runs lint, build, docs, and lint-docs in sequence (takes ~16 seconds total)
+- `npm run prepublishOnly` -- Runs lint, build, docs, and docs:lint in sequence (takes ~16 seconds total)
 - Always run this before committing major changes as it mimics the CI validation
 
 ## Validation
@@ -60,7 +58,7 @@ Before assigning issues to @copilot, apply one of these labels to determine vers
 
 - Always run `npm run lint` before committing changes
 - Run `npm run build` to ensure TypeScript compiles without errors
-- Run `npm run lint-docs` to validate TypeDoc comments and links
+- Run `npm run docs:lint` to validate TypeDoc comments and links
 - The CI will fail if any of these commands fail
 
 ### Functional Validation Limitations
@@ -138,8 +136,7 @@ Before assigning issues to @copilot, apply one of these labels to determine vers
 ### CI/CD Integration
 
 - GitHub Actions uses homebridge shared workflows
-- Build runs: install, build, test (lint), and ESLint
-- No unit tests currently exist in the project
+- Build runs: install, build, test, and ESLint
 - CI will fail if build, lint, or docs generation fails
 
 ### Working with Issues and PRs
@@ -174,7 +171,7 @@ Before assigning issues to @copilot, apply one of these labels to determine vers
 
 - TypeDoc uses api/api_guide.md as the main readme
 - Documentation is generated from TypeScript comments
-- Run `npm run lint-docs` to catch documentation warnings
+- Run `npm run docs:lint` to catch documentation warnings
 
 ### Example Testing Limitations
 
@@ -199,7 +196,7 @@ cd examples && npm run build
 npm run prepublishOnly
 
 # Clean rebuild
-npm run clean && npm run build
+npm run build
 ```
 
 ## Hardware Requirements for Full Testing

@@ -59,19 +59,15 @@
     "node": "^22.12.0 || ^24.0.0 || ^26.0.0"
   },
   "scripts": {
-    "check": "npm install && npm outdated",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "npm run lint -- --fix",
-    "watch": "npm run build && npm link && nodemon",
-    "build": "npm run clean && tsc",
-    "prepublishOnly": "npm run lint && npm run build && npm run docs && npm run lint-docs",
-    "postpublish": "npm run clean && npm ci",
-    "clean": "shx rm -rf ./dist",
+    "build": "rimraf ./dist && tsc",
+    "prepublishOnly": "npm run lint && npm run build && npm run docs && npm run docs:lint",
     "test": "vitest run",
-    "docs": "typedoc",
-    "lint-docs": "typedoc --emit none --treatWarningsAsErrors",
     "test:watch": "vitest watch",
     "test-coverage": "npm run test -- --coverage",
+    "docs": "typedoc",
+    "docs:lint": "typedoc --emit none --treatWarningsAsErrors",
     "changelog:sync": "node .github/scripts/sync-changelog.mjs"
   },
   "dependencies": {
@@ -85,12 +81,9 @@
     "@antfu/eslint-config": "^11.0.0",
     "@types/aes-js": "^3.1.4",
     "@types/node": "^26.6.12",
-    "eslint": "^10.17.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint-plugin-format": "^2.0.1",
-    "eslint-plugin-perfectionist": "^5.14.0",
-    "nodemon": "^3.1.15",
-    "shx": "^0.4.0",
-    "ts-node": "^10.9.2",
+    "rimraf": "^6.1.7",
     "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"

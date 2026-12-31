@@ -6,6 +6,7 @@
 - chore(github): let Dependabot check for updates once a month, with small updates together
 - ci: check that the changelog lists each commit, like in the plugins
 - chore(deps): update the antfu eslint config to v11
+- chore: use the same scripts and tools as the plugins
 
 ## [1.2.11](https://github.com/homebridge-plugins/rainbird/compare/v1.2.10...v1.2.11) (2026-07-18)
 
