@@ -8,6 +8,7 @@
 - chore(deps): update the antfu eslint config to v11
 - chore: use the same scripts and tools as the plugins
 - chore(github): remove the old release files, which nothing uses
+- chore(github): remove the stale workflow, which nothing uses any more
 
 ## [1.2.11](https://github.com/homebridge-plugins/rainbird/compare/v1.2.10...v1.2.11) (2026-07-18)
 
