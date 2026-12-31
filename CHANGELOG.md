@@ -1,3 +1,11 @@
+## v1.2.22 (Pending Release)
+
+### Changed
+
+- docs: use a new logo in the readme
+- chore(github): let Dependabot check for updates once a month, with small updates together
+- ci: check that the changelog lists each commit, like in the plugins
+
 ## [1.2.11](https://github.com/homebridge-plugins/rainbird/compare/v1.2.10...v1.2.11) (2026-07-18)
 
 

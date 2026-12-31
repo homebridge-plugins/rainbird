@@ -71,7 +71,8 @@
     "docs": "typedoc",
     "lint-docs": "typedoc --emit none --treatWarningsAsErrors",
     "test:watch": "vitest watch",
-    "test-coverage": "npm run test -- --coverage"
+    "test-coverage": "npm run test -- --coverage",
+    "changelog:sync": "node .github/scripts/sync-changelog.mjs"
   },
   "dependencies": {
     "aes-js": "^3.1.2",
