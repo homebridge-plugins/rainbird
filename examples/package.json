@@ -7,8 +7,7 @@
     "build": "tsc",
     "start": "node example_init.js"
   },
-  "dependencies": {},
   "devDependencies": {
-    "typescript": "^5.0.0"
+    "typescript": "^6.0.3"
   }
 }

@@ -3,7 +3,8 @@
     "target": "ESNext",
     "rootDir": "./",
     "module": "ESNext",
-    "moduleResolution": "Node",
+    "moduleResolution": "bundler",
+    "types": ["node"],
     "strict": true,
     "outDir": "./",
     "esModuleInterop": true
